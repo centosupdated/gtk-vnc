@@ -32,11 +32,18 @@
 Summary: A GTK2 widget for VNC clients
 Name: gtk-vnc
 Version: 0.9.0
-Release: 1%{?dist}%{?extra_release}
+Release: 2%{?dist}%{?extra_release}
 License: LGPLv2+
 Source: http://ftp.gnome.org/pub/GNOME/sources/%{name}/0.5/%{name}-%{version}.tar.xz
 Patch1: 0001-fix-crash-when-connection-fails-early.patch
 Patch2: 0002-gvnc-1.0.pc.in-Use-GLIB_REQUIRED.patch
+Patch3: 0003-sasl-Factor-common-code-auth-failure.patch
+Patch4: 0004-sasl-Emit-vnc-auth-failure-signal-on-SASL-auth-failu.patch
+Patch5: 0005-conn-Report-error-if-vnc_connection_perform_auth_vnc.patch
+Patch6: 0006-conn-Remove-redundant-vnc_connection_has_error-calls.patch
+Patch7: 0007-conn-Use-vnc_connection_has_error-extensively.patch
+Patch8: 0008-vnc_connection_start_tls-add-deinit-label.patch
+Patch9: 0009-vnc_connection_start_tls-set-tls_session-to-NULL-aft.patch
 URL: https://wiki.gnome.org/Projects/gtk-vnc
 Requires: gvnc = %{version}-%{release}
 %if %{with_gtk2}
@@ -159,6 +166,13 @@ Libraries, includes, etc. to compile with the gtk-vnc library
 cd gtk-vnc-%{version}
 %patch1 -p1
 %patch2 -p1
+%patch3 -p1
+%patch4 -p1
+%patch5 -p1
+%patch6 -p1
+%patch7 -p1
+%patch8 -p1
+%patch9 -p1
 cd ..
 
 %if %{with_gtk3}
@@ -322,6 +336,10 @@ rm -f %{buildroot}%{_libdir}/*.la
 %endif
 
 %changelog
+* Thu Nov 28 2019 Daniel P. Berrangé <berrange@redhat.com> - 0.9.0-2
+- Fix crash when TLS handshake fails (rhbz #1665837)
+- Ensure auth failure signal is emitted when SASL fails (rhbz #1688275)
+
 * Thu Aug 30 2018 Daniel P. Berrangé <berrange@redhat.com> - 0.9.0-1
 - Update to 0.9.0 release
 - Use gcrypt for DES impl instead of local DES impl (rhbz #1618426)
