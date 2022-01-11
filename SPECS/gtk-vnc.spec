@@ -8,8 +8,8 @@
 
 Summary: A GTK widget for VNC clients
 Name: gtk-vnc
-Version: 1.2.0
-Release: 3%{?dist}
+Version: 1.3.0
+Release: 1%{?dist}
 License: LGPLv2+
 Source: https://download.gnome.org/sources/%{name}/%{verdir}/%{name}-%{version}.tar.xz
 URL: https://gitlab.gnome.org/GNOME/gtk-vnc
@@ -18,7 +18,7 @@ BuildRequires: python3-devel
 BuildRequires: gnutls-devel libgcrypt-devel cyrus-sasl-devel zlib-devel
 BuildRequires: gobject-introspection-devel
 BuildRequires: gtk3-devel
-BuildRequires: vala-tools
+BuildRequires: vala
 BuildRequires: pulseaudio-libs-devel
 BuildRequires: /usr/bin/pod2man
 BuildRequires: meson
@@ -169,6 +169,10 @@ chmod -x examples/*.pl examples/*.js examples/*.py
 %{_datadir}/gir-1.0/GtkVnc-2.0.gir
 
 %changelog
+* Tue Dec  7 2021 Daniel P. Berrangé <berrange@redhat.com> - 1.3.0-1
+- Update to 1.3.0 release
+- Update build dep for valac
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 1.2.0-3
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
@@ -191,73 +195,3 @@ chmod -x examples/*.pl examples/*.js examples/*.py
 
 * Wed Jan 29 2020 Fedora Release Engineering <releng@fedoraproject.org> - 1.0.0-2
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_32_Mass_Rebuild
-
-* Thu Aug  8 2019 Daniel P. Berrangé <berrange@redhat.com> - 1.0.0-1
-- Update to 1.0.0 release
-
-* Thu Jul 25 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.9.0-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_31_Mass_Rebuild
-
-* Mon Feb 04 2019 Kalev Lember <klember@redhat.com> - 0.9.0-5
-- Update BRs for vala packaging changes
-
-* Fri Feb 01 2019 Fedora Release Engineering <releng@fedoraproject.org> - 0.9.0-4
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_30_Mass_Rebuild
-
-* Thu Aug 30 2018 Daniel P. Berrangé <berrange@redhat.com> - 0.9.0-3
-- Fix gvnc-1.0.pc file version dep
-
-* Fri Aug 24 2018 Daniel P. Berrangé <berrange@redhat.com> - 0.9.0-2
-- Fix crash if connection fails early (rhbz #1620203)
-
-* Fri Aug 17 2018 Daniel P. Berrangé <berrange@redhat.com> - 0.9.0-1
-- Update to 0.9.0 release
-
-* Wed Aug  1 2018 Daniel P. Berrangé <berrange@redhat.com> - 0.8.0-1
-- Update to 0.8.0 release
-
-* Fri Jul 13 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.2-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_29_Mass_Rebuild
-
-* Fri Mar 23 2018 Daniel P. Berrangé <berrange@redhat.com> - 0.7.2-1
-- Rebase to 0.7.2 release
-- Disable python2 sub-RPM
-
-* Wed Feb 14 2018 Iryna Shcherbina <ishcherb@redhat.com> - 0.7.1-7
-- Update Python 2 dependency declarations to new packaging standards
-  (See https://fedoraproject.org/wiki/FinalizingFedoraSwitchtoPython3)
-
-* Wed Feb 07 2018 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.1-6
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_28_Mass_Rebuild
-
-* Sun Aug 20 2017 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.7.1-5
-- Add Provides for the old name without %%_isa
-
-* Sat Aug 19 2017 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 0.7.1-4
-- Python 2 binary package renamed to python2-gtk-vnc
-  See https://fedoraproject.org/wiki/FinalizingFedoraSwitchtoPython3
-
-* Wed Aug 02 2017 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.1-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Binutils_Mass_Rebuild
-
-* Wed Jul 26 2017 Fedora Release Engineering <releng@fedoraproject.org> - 0.7.1-2
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_27_Mass_Rebuild
-
-* Fri May 19 2017 Daniel P. Berrange <berrange@redhat.com> - 0.7.1-1
-- Update to 0.7.1 release
-- Fix incompatibility with libvncserver/x11vnc (rhbz #1421785)
-
-* Thu Feb  9 2017 Daniel P. Berrange <berrange@redhat.com> - 0.7.0-1
-- Update to 0.7.0 release
-- CVE-2017-5884 - fix bounds checking for RRE, hextile and
-  copyrect encodings
-- CVE-2017-5885 - fix color map index bounds checking
-
-* Thu Oct  6 2016 Daniel P. Berrange <berrange@redhat.com> - 0.6.0-1
-- Update to 0.6.0 release
-
-* Tue Jul 19 2016 Fedora Release Engineering <rel-eng@lists.fedoraproject.org> - 0.5.4-4
-- https://fedoraproject.org/wiki/Changes/Automatic_Provides_for_Python_RPM_Packages
-
-* Wed Feb 03 2016 Fedora Release Engineering <releng@fedoraproject.org> - 0.5.4-3
-- Rebuilt for https://fedoraproject.org/wiki/Fedora_24_Mass_Rebuild
